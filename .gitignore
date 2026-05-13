@@ -1,0 +1,44 @@
+# Environment
+.env
+venv/
+.venv/
+
+# Node.js
+node_modules/
+
+# Python build
+target/
+dist/
+build/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Testing & Quality
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+
+# Logs & Temp
+logs/
+*.log
+*.tmp
+*.temp
+
+# Next.js & Nuxt
+.next/
+.nuxt/
+
+# Data
+data/*.csv
+data/*.json
+data/*.xlsx
+data/*.log
+output/
+score.json
+
+# OS
+.DS_Store
+Thumbs.db

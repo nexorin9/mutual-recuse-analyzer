@@ -1,0 +1,117 @@
+# 互认拒绝原因归因引擎 - 默认配置文件
+
+# 拒绝原因关键词映射
+reason_keyword_map:
+  EQUIPMENT_MISMATCH:
+    keywords:
+      - 分辨率
+      - 机型
+      - 老旧
+      - 设备
+      - 仪器
+      - 加装
+      - 校准
+      - 参数
+      - 品牌
+      - 型号
+      - 不符合
+      - 不匹配
+      - 不能互认
+      - 不支持
+    weight: 0.85
+
+  SPECIMEN_UNQUALIFIED:
+    keywords:
+      - 标本
+      - 不合格
+      - 污染
+      - 量少
+      - 溶血
+      - 凝血
+      - 稀释
+      - 保存
+      - 采集
+      - 送检
+      - 样本
+      - 失效
+      - 过期
+    weight: 0.85
+
+  DOCTOR_DISTRUST:
+    keywords:
+      - 不认可
+      - 不信任
+      - 未做
+      - 初诊
+      - 外院
+      - 结果差异
+      - 重新检查
+      - 复查
+      - 不承认
+      - 质疑
+      - 怀疑
+      - 需确认
+    weight: 0.8
+
+  OUT_OF_SCOPE:
+    keywords:
+      - 不在互认
+      - 互认范围
+      - 不匹配
+      - 项目
+      - 未立项
+      - 未纳入
+      - 目录
+      - 超出
+      - 超过
+      - 不包括
+      - 非互认
+      - 自费
+      - 特殊
+    weight: 0.85
+
+  PATIENT_CONDITION:
+    keywords:
+      - 病情
+      - 患者
+      - 个体差异
+      - 特殊情况
+      - 体质
+      - 年龄
+      - 合并症
+      - 并发症
+      - 病程
+      - 变化
+      - 进展
+      - 危重
+    weight: 0.8
+
+  OTHER:
+    keywords:
+      - 其他
+      - 原因不明
+      - 无法确定
+      - 待查
+      - 不明确
+    weight: 0.5
+
+# 归因规则映射
+attribution_rules:
+  EQUIPMENT_MISMATCH: RECTIFIABLE
+  SPECIMEN_UNQUALIFIED: RECTIFIABLE
+  DOCTOR_DISTRUST: RECTIFIABLE
+  OUT_OF_SCOPE: NON_RECTIFIABLE
+  PATIENT_CONDITION: NON_RECTIFIABLE
+  OTHER: NON_RECTIFIABLE
+
+# 时间阈值配置
+time_thresholds:
+  default_range_days: 90
+  warning_threshold_days: 30
+
+# 输出格式配置
+output_format:
+  html_template: report.html
+  chart_type: echarts
+  language: zh_CN
+  anonymize_by_default: false
